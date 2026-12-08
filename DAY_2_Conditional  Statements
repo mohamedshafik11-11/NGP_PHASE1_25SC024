@@ -5,3 +5,56 @@ class Main
 		System.out.println("NGP \"CS\" BATCH");
 	}
 }
+
+//by using the scanner in intgr
+
+import java.util.*;
+ class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    int a=sc.nextInt();
+		System.out.println(a%10);
+	}
+}
+
+\\by using scanner in float
+
+import java.util.*;
+ class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    float a=sc.nextFloat();
+		System.out.println(a%9973);
+	}
+}
+
+//to print the char at specified index position
+import java.util.*;
+ class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    char a=sc.next().charAt(3);
+		System.out.println(a);
+	}
+}
+
+
+
+import java.util.*;
+ class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    int a=sc.nextInt();
+	    if(a==0){
+	        System.out.println("equal");
+	    }
+	    else{
+	        System.out.println("not equal");
+	    }
+		
+	}
+}
