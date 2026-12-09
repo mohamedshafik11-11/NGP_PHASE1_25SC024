@@ -184,3 +184,44 @@ public class Main
 	     
 	}
 
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    
+	    int n = sc.nextInt();
+	    int ans= 0;
+	    int d ;
+	    while(n != 0){
+	        d = n%10;
+	       
+	        ans=ans*10+d;
+	        n=n/10;
+	    }
+	   
+	       System.out.println("REVERSE" + ans);
+	    }
+	     
+	}
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+
+	    int n = sc.nextInt();
+	    int s = sc.nextInt();
+	    int c =0,d;
+	    while(n != 0){
+	        d = n%10;
+	       if(d==s)
+	        c++;
+	        
+	        n=n/10;
+	    }
+	   
+	       System.out.println("REPEATED NUMBERS" + c);
+	    }
+	     
+	}
