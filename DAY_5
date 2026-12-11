@@ -108,3 +108,99 @@ Advantages of Array
 4. Reduces the number of variables.  
 Syntax: 
 datatype arrayname[]=new datatype[];
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    int n = sc.nextInt();
+	    int arr[] = new int[n];
+	    for(int i = 0;i<n;i++)
+	    arr[i]=sc.nextInt();
+	    for(int i =0;i<n;i++)
+	       System.out.print(arr[i]+" ");
+	    
+	   
+		
+	}
+}
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    int n = sc.nextInt();
+	    int arr[] = new int[n];
+	    int sum = 0;
+	    for(int i = 0;i<n;i++)
+	    arr[i]=sc.nextInt();
+	    for(int i =0;i<n;i++){
+	        sum = sum + arr[i];
+	      
+	    }
+	   
+		 System.out.print(sum+" ");
+	}
+}
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    int n = sc.nextInt();
+	    int arr[] = new int[n];
+	    int oc = 0;
+	    int oe = 0;
+	    for(int i = 0;i<n;i++){
+	    arr[i]=sc.nextInt();
+	    
+	       if(arr[i]%2==0)
+	           oe++;
+	       
+	           else
+	               oc++;
+	           
+	    }
+	      
+	    
+	   
+		 System.out.println("even"+oe);
+		 System.out.println("odd"+oc);
+	}
+}
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    int a = sc.nextInt();
+	    int b = sc.nextInt();
+	    a=a^b;
+	    b=a^b;
+	    a=a^b;
+	    
+		 System.out.println(a);
+		 System.out.println(b);
+	}
+}
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    int a = sc.nextInt();
+	    int arr[]= new int[a];
+	    for(int i=0;i<a;i++)
+	        arr[i]= sc.nextInt();
+	        for(int i = a-1;i>=0;i--)
+	        System.out.print(arr[i]+" ");
+	    
+	    
+		 
+		 
+	}
+}
