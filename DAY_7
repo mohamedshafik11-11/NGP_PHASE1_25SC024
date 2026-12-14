@@ -35,7 +35,44 @@ public class Main
 	        ch=(char)(ch-32);
 	        	System.out.print(ch);
 	    }
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    String s = sc.nextLine().trim();
+	   String rev = "";
+	    for(char ch : s.toCharArray()){
+	        rev = ch+rev;
+	        
+	       
+	    }
+	    System.out.print(rev);
+	
+	}
+}
+  import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    String s = sc.nextLine().trim();
+	    int arr[] = new int[256];
+	   
+	    for(char ch : s.toCharArray()){
+	        arr[ch]++;
+	        
+	       
+	    }
+	    for(int i =0;i<256;i++){
+	        if(arr[i]==1)
 	    
+	    System.out.print((char)(i));
+	    }
+	}
+}
+  
 	
 	}
 }
