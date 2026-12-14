@@ -1,1 +1,43 @@
 
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    String s = sc.nextLine();
+		System.out.println(s);
+	}
+}
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    String s = sc.nextLine().trim();
+	    String a = s.toLowerCase();
+	    int c = 0;
+	    for(char ch : a.toCharArray()){
+	        if(ch=='a'||ch=='e'||ch=='i'||ch=='o'||ch=='u')
+	        c++;
+	    }
+	    
+		System.out.println(c);
+	}
+}import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    String s = sc.nextLine().trim();
+	   
+	    for(char ch : s.toCharArray()){
+	        ch=(char)(ch-32);
+	        	System.out.print(ch);
+	    }
+	    
+	
+	}
+}
+ 
+ 
