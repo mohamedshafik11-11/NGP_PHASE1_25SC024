@@ -86,7 +86,21 @@ public class Main
 	    System.out.print(sc1);
 	    }
 	}
-
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    String s= sc.nextLine().trim();
+	    int st = sc.nextInt();
+	    int e = sc.nextInt();
+	    StringBuilder sc1=new StringBuilder(s);
+	    sc1.delete(st,e);
+	    
+	    
+	    System.out.print(sc1);
+	    }
+	}
   
 	
 	}
