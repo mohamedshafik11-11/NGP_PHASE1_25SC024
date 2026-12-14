@@ -72,6 +72,21 @@ public class Main
 	    }
 	}
 }
+  import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    String s1= sc.nextLine().trim();
+	    String s2 = sc.nextLine().trim();
+	    StringBuilder sc1=new StringBuilder(s1);
+	    sc1.append(s2);
+	    
+	    
+	    System.out.print(sc1);
+	    }
+	}
+
   
 	
 	}
