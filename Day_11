@@ -99,3 +99,68 @@ class Student {
         sc.close();
     }
 }
+
+import java.util.Scanner;
+class Shape {
+    Shape() {
+        System.out.println("Shape Area Calculation System");
+    }
+    void calculateArea() {
+        System.out.println("Calculating Area");
+    }
+}
+class Circle extends Shape {
+    double radius;
+    Circle(double radius) {
+        this.radius = radius;
+    }
+    void calculateArea() {
+        double area = 3.14 * radius * radius;
+        System.out.println("Area of Circle: " + area);
+    }
+}
+class Rectangle extends Shape {
+    double length, breadth;
+    Rectangle(double length, double breadth) {
+        this.length = length;
+        this.breadth = breadth;
+    }
+    void calculateArea() {
+        double area = length * breadth;
+        System.out.println("Area of Rectangle: " + area);
+    }
+}
+class Triangle extends Shape {
+    double base, height;
+    Triangle(double base, double height) {
+        this.base = base;
+        this.height = height;
+    }
+    void calculateArea() {
+        double area = 0.5 * base * height;
+        System.out.println("Area of Triangle: " + area);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter Circle Radius: ");
+        double radius = sc.nextDouble();
+        System.out.print("Enter Rectangle Length: ");
+        double length = sc.nextDouble();
+        System.out.print("Enter Rectangle Breadth: ");
+        double breadth = sc.nextDouble();
+        System.out.print("Enter Triangle Base: ");
+        double base = sc.nextDouble();
+        System.out.print("Enter Triangle Height: ");
+        double height = sc.nextDouble();
+        Circle c = new Circle(radius);
+        Rectangle r = new Rectangle(length, breadth);
+        Triangle t = new Triangle(base, height);
+        System.out.println("\n--- Shape Areas ---");
+        c.calculateArea();
+        r.calculateArea();
+        t.calculateArea();
+        sc.close();
+    }
+}
