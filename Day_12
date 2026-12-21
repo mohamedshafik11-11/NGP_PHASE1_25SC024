@@ -1,1 +1,109 @@
 
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    ArrayList obj = new ArrayList();
+	    obj.add(10);
+	    obj.add(20);
+		obj.add(3.5);
+		obj.add('a');
+		obj.add("hello");
+		System.out.print(obj);
+	}
+}
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    ArrayList obj = new ArrayList();
+	    int i,n;
+	    n = sc.nextInt();
+	    for(i=0;i<n;i++)
+	    obj.add(sc.nextInt());
+		System.out.print(obj);
+	}
+}
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    ArrayList obj = new ArrayList();
+	    int i,n;
+	    n = sc.nextInt();
+	    for(i=0;i<n;i++)
+	    obj.add(sc.nextInt());
+		System.out.print(obj);
+		obj.add(1,50);
+		 System.out.println(obj);
+		 System.out.println(obj.get(3));
+		 obj.set(1,100);
+		 System.out.println(obj);
+		 obj.remove(2);
+		 System.out.println(obj);
+	}
+}
+
+import java.util.*;
+
+class Main
+{
+	public static void main(String[] args) {
+	    ArrayList<Integer> obj = new ArrayList<Integer>();
+	    Scanner sc = new Scanner(System.in);
+	    int i,n;
+	    n = sc.nextInt();
+	    for(i =0;i<n;i++){
+	        obj.add(sc.nextInt());
+	    }
+	   System.out.println(obj);
+	   obj.add(1,50);
+	   System.out.println(obj);
+	   System.out.println(obj.get(3));
+	   obj.set(1,100);
+	   System.out.println(obj);
+	  obj.remove(5);
+	  System.out.println(obj);
+	  obj.remove(Integer.valueOf(100));
+	  System.out.println(obj);
+	  System.out.println(obj.size());
+	  System.out.println(obj.contains(10));
+	  obj.clear();
+	  System.out.println(obj);
+	  System.out.println(obj.isEmpty());
+	}
+}
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    ArrayList<Integer> obj = new ArrayList<Integer>();
+	    int i,n;
+	    n = sc.nextInt();
+	    for(i=0;i<n;i++)
+	    obj.add(sc.nextInt());
+		System.out.println(obj);
+		obj.add(1,50);
+		System.out.println(obj);
+		System.out.println(obj.get(3));
+		obj.set(1,100);
+		System.out.println(obj);
+		obj.remove(2);
+		System.out.println(obj);
+		obj.remove(Integer.valueOf(100));
+		System.out.println(obj.size());
+		System.out.println(obj.contains(10));
+// 		obj.clear();
+		System.out.println(obj);
+		System.out.println(obj.isEmpty());
+		System.out.println(obj.indexOf(10));
+		System.out.println(obj.lastIndexOf(10));
+		
+	
+	    
+	}
+}
