@@ -102,7 +102,73 @@ public class Main
 		System.out.println(obj.isEmpty());
 		System.out.println(obj.indexOf(10));
 		System.out.println(obj.lastIndexOf(10));
-		
+
+
+		import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    LinkedList<Integer> obj = new LinkedList<Integer>();
+	    int i,n;
+	    n = sc.nextInt();
+	    for(i=0;i<n;i++)
+	    obj.add(10);
+	    obj.add(20);
+		System.out.println(obj);
+		System.out.println("add first:");
+		obj.addFirst(5);
+		System.out.println(obj);
+		System.out.println("add last:");
+		obj.addLast(30);
+		System.out.println(obj);
+		System.out.print("Get the index 1: ");
+		System.out.println(obj.get(1));
+		System.out.print("Get the first element: ");
+		System.out.println(obj.getFirst());
+		System.out.print("Get the last element: ");
+		System.out.println(obj.getLast());
+		System.out.print("changed: ");
+		System.out.println(obj.set(1, 100));
+		System.out.print("remove 2: ");
+		System.out.println(obj.remove(2));
+		System.out.print("remove first: ");
+		System.out.println(obj.removeFirst());
+		System.out.print("remove last: ");
+		System.out.println(obj.removeLast());
+		System.out.print("obj containing 100: ");
+		System.out.println(obj.contains(100));
+		System.out.print("size: ");
+		System.out.println(obj.size());
+		obj.clear();
+		System.out.println(obj.isEmpty());
+	}
+}
+
+import java.util.*;
+class Student{
+
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    ArrayList<Integer> M = new ArrayList<Integer>();
+	    int i,n;
+	    int total=0;
+	    n = sc.nextInt();
+	    System.out.print("Enter"+n+"Subject Marks");
+	    for(i=0;i<n;i++){
+	        M.add(sc.nextInt());
+	    }
+	    for(int marks:M){
+	        System.out.print(marks+" ");
+	        total+=marks;
+	        
+	    }
+	    System.out.println();
+	    double avg = (double)(total/n);
+	    System.out.println(avg); 
+	    }
+
+}
 	
 	    
 	}
