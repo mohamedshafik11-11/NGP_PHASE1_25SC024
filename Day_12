@@ -173,3 +173,42 @@ class Student{
 	    
 	}
 }
+
+
+import java.util.*;
+public class StackMethods {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Stack<Integer> st = new Stack<>();
+        System.out.print("Enter number of elements: ");
+        int n = sc.nextInt();
+        System.out.println("Enter elements:");
+        for (int i = 0; i < n; i++) {
+            st.push(sc.nextInt());
+        }
+        System.out.println("Stack: " + st);
+        System.out.println("Pop: " + st.pop());
+        System.out.println("Peek: " + st.peek());
+        System.out.println("Empty: " + st.empty());
+        System.out.print("Enter element to search: ");
+        int x = sc.nextInt();
+        System.out.println("Search: " + st.search(x));
+        System.out.println("Add: ");
+        st.add(sc.nextInt());
+        System.out.println(st);
+        System.out.println("Get index 0: " + st.get(0));
+        st.set(0, 100);
+        System.out.println("Set: " + st);
+        System.out.println("Contains 100: " + st.contains(100));
+        st.remove(0);
+        System.out.println("Remove index: " + st);
+        st.remove(Integer.valueOf(st.peek()));
+        System.out.println("Remove object: " + st);
+        System.out.println("Size: " + st.size());
+        System.out.println("First Element: " + st.firstElement());
+        st.clear();
+        System.out.println("Clear: " + st);
+        System.out.println("IsEmpty: " + st.isEmpty());
+        sc.close();
+    }
+}
