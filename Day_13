@@ -1,4 +1,4 @@
-
+LINKED HASH SET
 import java.util.*;
 public class Main
 {
@@ -13,6 +13,7 @@ public class Main
 		System.out.println(hs);
 	}
 }
+HASHSET
 import java.util.*;
 public class Main
 {
@@ -45,7 +46,7 @@ public class Main
          }
 	}
 }
-
+LINKED HASH SET
 import java.util.*;
 public class Main
 {
@@ -78,7 +79,7 @@ public class Main
          }
 	}
 }
-
+TREESET
 import java.util.*;
 public class Main{
     public static void main (String[] args) {
@@ -99,6 +100,7 @@ public class Main{
        System.out.println("Size :"+ts.size());
     }
 }
+TREE SET
 import java.util.*;
 public class Main{
     public static void main (String[] args) {
