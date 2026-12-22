@@ -45,3 +45,36 @@ public class Main
          }
 	}
 }
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    LinkedHashSet hs = new LinkedHashSet();
+	    hs.add(10);
+	    hs.add(20);
+        hs.add(30);
+        hs.add(10);
+        LinkedHashSet hs2 = new LinkedHashSet();
+        hs2.add(10);
+        hs2.add(20);
+        hs2.add(50);
+        
+        System.out.println(hs);
+		System.out.println(hs.contains(20));
+		System.out.println(hs.size());
+	   
+		System.out.println(hs.isEmpty());
+		hs.addAll(hs2);
+        System.out.println(hs);
+        hs.retainAll(hs2);
+         System.out.println(hs);
+         
+         System.out.println(hs);
+         Iterator<Integer> it = hs.iterator();
+         while(it.hasNext()){
+             System.out.println(it.next());
+         }
+	}
+}
