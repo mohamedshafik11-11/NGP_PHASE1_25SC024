@@ -78,3 +78,24 @@ public class Main
          }
 	}
 }
+
+import java.util.*;
+public class Main{
+    public static void main (String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter array Size:");
+        int n = sc.nextInt();
+        
+       ArrayList a= new ArrayList();
+       for(int i = 0;i<n;i++){
+           a.add(sc.nextInt());
+       }
+       TreeSet ts = new TreeSet();
+       ts.addAll(a);
+       System.out.println(ts);
+       ts.remove(10);
+       System.out.println("After Removing 10 :"+ts);
+       System.out.println("element 20 is present in the set:"+ts.contains(20));
+       System.out.println("Size :"+ts.size());
+    }
+}
