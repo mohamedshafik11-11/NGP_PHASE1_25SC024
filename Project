@@ -1,330 +1,217 @@
-
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Scanner;
-
-// ABSTRACTION: Interface
-interface Borrowable {
-    boolean borrowItem();
-    boolean returnItem();
-}
-
-// ABSTRACTION: Abstract class, ENCAPSULATION: private fields
 abstract class Person {
-    private String id, name, password;
-
-    Person(String id, String name, String password) {
-        this.id = id;
-        this.name = name;
-        this.password = password;
-    }
-
-    String getName() {
-        return name;
-    }
-
-    boolean authenticate(String p) {
-        return password.equals(p);
-    }
-
+    private String name, password;
+    Person(String name, String password) { this.name = name; this.password = password; }
+    String getName() { return name; }
+    boolean authenticate(String p) { return password.equals(p); }
     abstract String getRole();
-    abstract int getBorrowLimit();
-
-    void displayInfo() {
-        System.out.println(getRole() + ": " + name
-                + " (ID: " + id
-                + ", Borrow Limit: " + getBorrowLimit() + ")");
-    }
+    int getDiscountPercent(Transport t) { return 0; }
 }
-
-// INHERITANCE + POLYMORPHISM
 class Student extends Person {
-    Student(String id, String name, String password) {
-        super(id, name, password);
-    }
-
-    String getRole() {
-        return "Student";
-    }
-
-    int getBorrowLimit() {
-        return 3;
+    Student(String name, String p) { super(name, p); }
+    String getRole() { return "Student"; }
+    int getDiscountPercent(Transport t) {
+        if (t instanceof Train) return 25;
+        if (t instanceof Bus) return 10;
+        return 0;
     }
 }
-
-class Staff extends Person {
-    Staff(String id, String name, String password) {
-        super(id, name, password);
-    }
-
-    String getRole() {
-        return "Staff";
-    }
-
-    int getBorrowLimit() {
-        return 5;
+class Traveller extends Person {
+    Traveller(String name, String p) { super(name, p); }
+    String getRole() { return "Traveller"; }
+}
+abstract class Transport {
+    abstract String getName();
+    abstract double calculateFare(double km);
+    abstract double getSpeedKmh();
+    double travelTime(double km) { return km / getSpeedKmh(); }
+    double getRoadFactor() { return 1.30; }
+}
+class Bus extends Transport {
+    String getName() { return "Bus"; }
+    double calculateFare(double km) { return km * 1.2; }
+    double getSpeedKmh() { return 45; }
+}
+class Train extends Transport {
+    String getName() { return "Train"; }
+    double calculateFare(double km) { return km * 0.9; }
+    double getSpeedKmh() { return 60; }
+    double getRoadFactor() { return 1.15; }
+}
+class Flight extends Transport {
+    String getName() { return "Flight"; }
+    double calculateFare(double km) { return 500 + km * 5; }
+    double getSpeedKmh() { return 500; }
+    double travelTime(double km) { return 1 + km / getSpeedKmh(); }
+    double getRoadFactor() { return 1.0; }
+}
+class City {
+    String name; double lat, lon; boolean airport, railway;
+    City(String n, double lat, double lon, boolean a, boolean r) {
+        name = n; this.lat = lat; this.lon = lon; airport = a; railway = r;
     }
 }
-
-class Librarian extends Person {
-    Librarian(String id, String name, String password) {
-        super(id, name, password);
+class Leg {
+    String from, to; Transport transport; double km;
+    Leg(String f, String t, Transport tr, double km) {
+        from = f; to = t; transport = tr; this.km = km;
     }
-
-    String getRole() {
-        return "Librarian";
-    }
-
-    int getBorrowLimit() {
-        return 10;
+    double fareFor(Person p) {
+        double fare = transport.calculateFare(km);
+        return fare - fare * p.getDiscountPercent(transport) / 100;
     }
 }
-
-// ENCAPSULATION
-class Book implements Borrowable {
-    private int id, totalCopies, availableCopies;
-    private String title, author;
-
-    Book(int id, String title, String author, int copies) {
-        this.id = id;
-        this.title = title;
-        this.author = author;
-        totalCopies = copies;
-        availableCopies = copies;
+class Journey {
+    ArrayList<Leg> legs = new ArrayList<>();
+    double totalFare(Person p) {
+        double total = 0;
+        for (Leg leg : legs) total += leg.fareFor(p);
+        return total;
     }
-
-    int getId() {
-        return id;
+    double totalTime() {
+        double total = 0;
+        for (Leg leg : legs) total += leg.transport.travelTime(leg.km);
+        return total + (legs.size() - 1) * 0.5;
     }
-
-    String getTitle() {
-        return title;
-    }
-
-    String getBookType() {
-        return "PrintedBook";
-    }
-
-    public boolean borrowItem() {
-        if (availableCopies == 0)
-            return false;
-
-        availableCopies--;
-        return true;
-    }
-
-    public boolean returnItem() {
-        if (availableCopies >= totalCopies)
-            return false;
-
-        availableCopies++;
-        return true;
-    }
-
-    void display() {
-        System.out.println(id + ". " + title + " by " + author
-                + " [" + getBookType() + "] Copies: "
-                + availableCopies + "/" + totalCopies);
+    int getTransfers() { return legs.size() - 1; }
+    double score(Person p) {
+        return totalFare(p) + totalTime() * 50 + getTransfers() * 100;
     }
 }
-
-// INHERITANCE + POLYMORPHISM
-class EBook extends Book {
-    private String format;
-
-    EBook(int id, String title, String author, int copies, String format) {
-        super(id, title, author, copies);
-        this.format = format;
-    }
-
-    String getBookType() {
-        return "E-Book (" + format + ")";
-    }
-}
-
-// COMPOSITION: Library has Books
-class Library {
-    private ArrayList<Book> books = new ArrayList<>();
-    private int nextId = 1;
-
-    void addBook(String title, String author, int copies) {
-        books.add(new Book(nextId++, title, author, copies));
-    }
-
-    void addEBook(String title, String author, int copies, String format) {
-        books.add(new EBook(nextId++, title, author, copies, format));
-    }
-
-    void showBooks() {
-        for (Book b : books)
-            b.display();
-    }
-
-    void searchBook(String keyword) {
-        boolean found = false;
-
-        for (Book b : books) {
-            if (b.getTitle().toLowerCase().contains(keyword.toLowerCase())) {
-                b.display();
-                found = true;
-            }
-        }
-
-        if (!found)
-            System.out.println("No book found.");
-    }
-
-    boolean borrowBook(Person p, int bookId) {
-        for (Book b : books) {
-            if (b.getId() == bookId) {
-                if (b.borrowItem()) {
-                    System.out.println(p.getName() + " borrowed \""
-                            + b.getTitle() + "\"");
-                    System.out.println("Return within 14 days. Fine: Rs. 5/day");
-                    return true;
-                }
-
-                System.out.println("Sorry, no copies available.");
-                return false;
-            }
-        }
-
-        System.out.println("Book not found.");
-        return false;
-    }
-
-    boolean returnBook(Person p, int bookId) {
-        for (Book b : books) {
-            if (b.getId() == bookId) {
-                if (b.returnItem()) {
-                    System.out.println(p.getName() + " returned \""
-                            + b.getTitle() + "\"");
-                    return true;
-                }
-
-                System.out.println("This book was not borrowed.");
-                return false;
-            }
-        }
-
-        System.out.println("Book not found.");
-        return false;
-    }
-}
-
 public class Main {
+    static Scanner sc = new Scanner(System.in);
+    static ArrayList<City> cities = new ArrayList<>();
+    static ArrayList<Leg> routes = new ArrayList<>();
+    static String[] DATA = {
+        "Ariyalur,11.14,79.08,0,1", "Chengalpattu,12.69,79.98,0,1", "Chennai,13.08,80.27,1,1", "Coimbatore,11.02,76.96,1,1",
+        "Cuddalore,11.75,79.77,0,1", "Dharmapuri,12.12,78.16,0,1", "Dindigul,10.36,77.97,0,1", "Erode,11.34,77.72,0,1",
+        "Kallakurichi,11.74,78.96,0,0", "Kanchipuram,12.83,79.70,0,1", "Kanyakumari,8.18,77.43,0,1", "Karur,10.96,78.08,0,1",
+        "Krishnagiri,12.52,78.21,0,0", "Madurai,9.93,78.12,1,1", "Mayiladuthurai,11.10,79.65,0,1", "Nagapattinam,10.77,79.84,0,1",
+        "Namakkal,11.22,78.17,0,1", "Nilgiris,11.41,76.69,0,0", "Perambalur,11.23,78.88,0,0", "Pudukkottai,10.38,78.82,0,1",
+        "Ramanathapuram,9.37,78.83,0,1", "Ranipet,12.93,79.33,0,1", "Salem,11.66,78.15,1,1", "Sivaganga,9.84,78.48,0,1",
+        "Tenkasi,8.96,77.32,0,1", "Thanjavur,10.79,79.14,0,1", "Theni,10.01,77.48,0,1", "Thoothukudi,8.76,78.13,1,1",
+        "Tiruchirappalli,10.79,78.70,1,1", "Tirunelveli,8.71,77.76,0,1", "Tirupattur,12.50,78.57,0,1", "Tiruppur,11.11,77.34,0,1",
+        "Tiruvallur,13.14,79.91,0,1", "Tiruvannamalai,12.23,79.07,0,1", "Tiruvarur,10.77,79.63,0,1", "Vellore,12.92,79.13,0,1",
+        "Viluppuram,11.94,79.49,0,1", "Virudhunagar,9.59,77.96,0,1" };
+    static double distanceKm(City a, City b, Transport t) {
+        double dLat = Math.toRadians(b.lat - a.lat);
+        double dLon = Math.toRadians(b.lon - a.lon);
+        double x = Math.sin(dLat / 2) * Math.sin(dLat / 2)
+            + Math.cos(Math.toRadians(a.lat)) * Math.cos(Math.toRadians(b.lat))
+            * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        return 2 * 6371 * Math.asin(Math.sqrt(x)) * t.getRoadFactor();
+    }
+    static void loadData() {
+        for (String row : DATA) {
+            String[] f = row.split(",");
+            cities.add(new City(f[0], Double.parseDouble(f[1]),
+                Double.parseDouble(f[2]), f[3].equals("1"), f[4].equals("1")));
+        }
+        Transport[] all = {new Bus(), new Train(), new Flight()};
+        for (City from : cities) for (City to : cities) {
+            if (from == to) continue;
+            for (Transport t : all) {
+                double km = distanceKm(from, to, t);
+                boolean ok = t instanceof Bus ? km <= 400
+                    : t instanceof Train ? km <= 700 && from.railway && to.railway
+                    : km > 250 && from.airport && to.airport;
+                if (ok) routes.add(new Leg(from.name, to.name, t, km));
+            }
+        }
+    }
+    static City pickCity(String label) {
+        while (true) {
+            System.out.print(label + " district (type name to search): ");
+            String key = sc.nextLine().trim().toLowerCase();
+            ArrayList<City> matches = new ArrayList<>();
+            for (City c : cities)
+                if (c.name.toLowerCase().contains(key)) matches.add(c);
+            if (matches.isEmpty()) { System.out.println("No district found."); continue; }
+            for (int i = 0; i < matches.size(); i++)
+                System.out.println((i + 1) + ". " + matches.get(i).name);
+            System.out.print("Choose number: ");
+            int choice = Integer.parseInt(sc.nextLine().trim());
+            if (choice >= 1 && choice <= matches.size()) return matches.get(choice - 1);
+            System.out.println("Invalid number.");
+        }
+    }
+    static ArrayList<Journey> search(Person p, String from, String to,
+                                     int pref, double budget) {
+        ArrayList<Journey> results = new ArrayList<>();
+        for (Leg a : routes) {
+            if (!a.from.equals(from)) continue;
+            if (a.to.equals(to)) {
+                Journey j = new Journey(); j.legs.add(a); results.add(j);
+            } else if (!a.to.equals(from)) {
+                for (Leg b : routes)
+                    if (b.from.equals(a.to) && b.to.equals(to)) {
+                        Journey j = new Journey();
+                        j.legs.add(a); j.legs.add(b); results.add(j);
+                    }
+            }
+        }
+        if (budget > 0) results.removeIf(j -> j.totalFare(p) > budget);
+        if (pref == 2) results.sort(Comparator.comparingDouble(Journey::totalTime));
+        else if (pref == 3) results.sort(Comparator.comparingDouble(j -> j.score(p)));
+        else results.sort(Comparator.comparingDouble(j -> j.totalFare(p)));
+        if (results.size() > 8) return new ArrayList<>(results.subList(0, 8));
+        return results;
+    }
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        Library library = new Library();
-
-        library.addBook("Head First Java", "Kathy Sierra", 2);
-        library.addBook("Clean Code", "Robert C. Martin", 2);
-        library.addEBook("Effective Java", "Joshua Bloch", 5, "PDF");
-
-        System.out.println("\n=== LIBRARY MANAGEMENT SYSTEM ===");
-        System.out.println("1. Student\n2. Staff\n3. Librarian");
+        loadData();
+        System.out.println("=== CHEAPEST JOURNEY FINDER ===");
+        System.out.println("38 Tamil Nadu districts. Estimated fares.");
+        System.out.println("1.Student  2.Traveller");
         System.out.print("Login choice: ");
-        int role = sc.nextInt();
-        sc.nextLine();
-
+        int role = Integer.parseInt(sc.nextLine().trim());
         System.out.print("Enter ID (example student@24): ");
-        String id = sc.nextLine();
-
+        sc.nextLine();
         System.out.print("Enter Name: ");
         String name = sc.nextLine();
-
         System.out.print("Enter Password: ");
         String password = sc.nextLine();
-
-        Person user;
-
-        if (role == 1)
-            user = new Student(id, name, "1234");
-        else if (role == 2)
-            user = new Staff(id, name, "1234");
-        else
-            user = new Librarian(id, name, "1234");
-
+        Person user = role == 1 ? new Student(name, "1234") : new Traveller(name, "1234");
         if (!user.authenticate(password)) {
             System.out.println("Invalid password. Login failed.");
             return;
         }
-
-        System.out.println("\nLogin successful!");
-        user.displayInfo();
-
-        ArrayList<Integer> myBooks = new ArrayList<>();
+        System.out.println("Login successful! " + user.getRole() + ": " + name);
         int choice;
-
         do {
-            System.out.println("\n1. Show Books  2. Search  3. Borrow"
-                    + "  4. Return  5. Add Book  6. Exit");
+            System.out.println("\n1.Search Journey  2.Exit");
             System.out.print("Enter choice: ");
-            choice = sc.nextInt();
-            sc.nextLine();
-
-            if (choice == 1) {
-                library.showBooks();
-
-            } else if (choice == 2) {
-                System.out.print("Enter title: ");
-                library.searchBook(sc.nextLine());
-
-            } else if (choice == 3) {
-                if (user instanceof Librarian) {
-                    System.out.println("Only students and staff can borrow.");
-
-                } else if (myBooks.size() >= user.getBorrowLimit()) {
-                    System.out.println("Borrow limit reached.");
-
-                } else {
-                    System.out.print("Enter Book ID: ");
-                    int bookId = sc.nextInt();
-                    sc.nextLine();
-
-                    if (myBooks.contains(bookId))
-                        System.out.println("Already borrowed this book.");
-                    else if (library.borrowBook(user, bookId))
-                        myBooks.add(bookId);
+            choice = Integer.parseInt(sc.nextLine().trim());
+            if (choice != 1) continue;
+            City from = pickCity("From");
+            City to = pickCity("To");
+            if (from == to) { System.out.println("Same district. Try again."); continue; }
+            System.out.print("Budget limit Rs (0 = no limit): ");
+            double budget = Double.parseDouble(sc.nextLine().trim());
+            System.out.println("1.Cheapest  2.Fastest  3.Best Overall");
+            System.out.print("Preference: ");
+            int pref = Integer.parseInt(sc.nextLine().trim());
+            ArrayList<Journey> results = search(user, from.name, to.name, pref, budget);
+            System.out.println("\n" + from.name + " to " + to.name
+                + " - " + results.size() + " journey(s) found");
+            if (results.isEmpty()) System.out.println("No journey within this budget.");
+            int rank = 1;
+            for (Journey j : results) {
+                System.out.println(rank++ + ". " + j.legs.get(0).from
+                    + j.legs.stream().map(l -> " -> " + l.to)
+                        .reduce("", String::concat));
+                for (Leg leg : j.legs) {
+                    int d = user.getDiscountPercent(leg.transport);
+                    System.out.printf("   %s: %s -> %s (%.0f km) Rs.%.0f%s%n",
+                        leg.transport.getName(), leg.from, leg.to, leg.km,
+                        leg.fareFor(user), d > 0 ? " (Student -" + d + "%)" : "");
                 }
-
-            } else if (choice == 4) {
-                System.out.print("Enter Book ID: ");
-                int bookId = sc.nextInt();
-                sc.nextLine();
-
-                if (!myBooks.contains(bookId))
-                    System.out.println("You did not borrow this book.");
-                else if (library.returnBook(user, bookId))
-                    myBooks.remove(Integer.valueOf(bookId));
-
-            } else if (choice == 5) {
-                if (!(user instanceof Librarian)) {
-                    System.out.println("Only Librarian can add books.");
-
-                } else {
-                    System.out.print("Title: ");
-                    String title = sc.nextLine();
-
-                    System.out.print("Author: ");
-                    String author = sc.nextLine();
-
-                    System.out.print("Copies: ");
-                    int copies = sc.nextInt();
-                    sc.nextLine();
-
-                    library.addBook(title, author, copies);
-                    System.out.println("Book added successfully.");
-                }
-
-            } else if (choice == 6) {
-                System.out.println("Thank you. Goodbye!");
-
-            } else {
-                System.out.println("Invalid choice.");
+                System.out.printf("   Estimated Fare Rs.%.0f | %.1f hrs | "
+                    + "%d transfer(s) | Score %.0f%n", j.totalFare(user),
+                    j.totalTime(), j.getTransfers(), j.score(user));
             }
-
-        } while (choice != 6);
-
-        sc.close();
+        } while (choice != 2);
+        System.out.println("Thank you. Goodbye!");
     }
 }
